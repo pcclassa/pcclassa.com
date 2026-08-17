@@ -2,8 +2,14 @@
   {
     "datum": "2026-08-17",
     "titulek": "Přemyšlování o klimatu",
-    "text": "ass",
+    "text": "",
     "obrazky": [],
-    "pdf": []
+    "pdf": [
+      {
+        "nazev": "esej_premyslovani_o_klimatu_PeS_260817",
+        "soubor": "clanky/esej_premyslovani_o_klimatu_pes_260817.pdf"
+      }
+    ],
+    "__i": 0
   }
 ]
