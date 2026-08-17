@@ -1,0 +1,11 @@
+[
+  {
+    "datum": "2026-08-17",
+    "titulek": "Ukázkový článek (klidně smaž)",
+    "text": "Tohle je ukázka, jak článek vypadá. Text píšeš normálně, odstavce oddělíš prázdným řádkem.\n\nDruhý odstavec. Obrázky a PDF jsou nepovinné: když pole necháš prázdné, prostě se nezobrazí.",
+    "obrazky": [],
+    "pdf": [
+      { "nazev": "Ukázkové PDF (nahraď vlastním)", "soubor": "clanky/ukazka.pdf" }
+    ]
+  }
+]

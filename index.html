@@ -165,6 +165,23 @@ section h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:14px;letter-spacing:
   padding:14px 18px;margin-top:22px;font-size:.9rem;color:#7a4a22;
 }
 
+
+/* články */
+.clanek{background:var(--mist);border:1px solid var(--line);border-radius:12px;padding:30px 32px;margin-bottom:26px}
+.clanek .datum{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper);margin-bottom:8px}
+.clanek h3{font-size:1.3rem;margin-bottom:12px}
+.clanek p{margin-bottom:12px;font-weight:300;color:#3A463F}
+.clanek p:last-of-type{margin-bottom:0}
+.clanek .obrazky{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
+.clanek .obrazky img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}
+.pdf-pas{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;margin-top:16px;-webkit-overflow-scrolling:touch}
+.pdf-karta{scroll-snap-align:start;flex:0 0 200px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 16px;text-decoration:none;color:var(--ink);transition:transform .15s ease,box-shadow .15s ease}
+.pdf-karta:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(27,42,34,.12)}
+.pdf-karta .pdf-znak{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.14em;color:#fff;background:var(--copper);display:inline-block;padding:3px 8px;border-radius:4px;margin-bottom:10px}
+.pdf-karta .pdf-nazev{font-size:.92rem;font-weight:500;line-height:1.4}
+.pdf-karta .pdf-akce{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--pine);margin-top:10px}
+.clanky-prazdne{font-weight:300;color:#5A655E}
+
 /* kontakt */
 .sec-lite{background:linear-gradient(180deg,rgba(253,249,238,.95) 0%,rgba(250,244,228,.8) 100%);border-top:1px solid rgba(219,204,167,.5)}
 
@@ -192,6 +209,7 @@ footer a{color:#C9CFC7}
       <li><a href="#profil">Profil</a></li>
       <li><a href="#sluzby">Služby a ceny</a></li>
       <li><a href="#pristup">Přístup</a></li>
+      <li><a href="#clanky">Články</a></li>
       <li><a href="#kontakt">Kontakt</a></li>
     </ul>
   </div>
@@ -343,6 +361,14 @@ footer a{color:#C9CFC7}
   </div>
 </section>
 
+<section id="clanky">
+  <div class="wrap">
+    <h2 style="color:#5F6B63;font-weight:600">Články</h2>
+    <p class="sec-intro" style="font-weight:300;color:#6B766E">Texty, poznámky a materiály ke stažení.</p>
+    <div id="clanky-obsah"><p class="clanky-prazdne">Články se načítají…</p></div>
+  </div>
+</section>
+
 <section id="kontakt" class="sec-lite">
   <div class="wrap">
     <h2>Kontakt</h2>
@@ -369,5 +395,42 @@ footer a{color:#C9CFC7}
   </div>
 </footer>
 
+<script>
+(function(){
+  var cil = document.getElementById('clanky-obsah');
+  function prazdne(text){ cil.innerHTML=''; var p=document.createElement('p'); p.className='clanky-prazdne'; p.textContent=text; cil.appendChild(p); }
+  fetch('clanky.json', {cache:'no-cache'})
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(data){
+      if(!Array.isArray(data) || data.length===0){ prazdne('První články připravuji.'); return; }
+      data.sort(function(a,b){ return (b.datum||'').localeCompare(a.datum||''); });
+      cil.innerHTML='';
+      data.forEach(function(cl){
+        var el = document.createElement('article'); el.className='clanek';
+        if(cl.datum){ var d=document.createElement('div'); d.className='datum';
+          var c=cl.datum.split('-'); d.textContent = c.length===3 ? (+c[2])+'. '+(+c[1])+'. '+c[0] : cl.datum;
+          el.appendChild(d); }
+        if(cl.titulek){ var t=document.createElement('h3'); t.textContent=cl.titulek; el.appendChild(t); }
+        (cl.text||'').split(/\n\s*\n/).forEach(function(odst){
+          if(!odst.trim()) return; var p=document.createElement('p'); p.textContent=odst.trim(); el.appendChild(p); });
+        if(Array.isArray(cl.obrazky) && cl.obrazky.length){
+          var g=document.createElement('div'); g.className='obrazky';
+          cl.obrazky.forEach(function(src){ var im=document.createElement('img'); im.src=src; im.loading='lazy'; im.alt=cl.titulek||''; g.appendChild(im); });
+          el.appendChild(g); }
+        if(Array.isArray(cl.pdf) && cl.pdf.length){
+          var pas=document.createElement('div'); pas.className='pdf-pas';
+          cl.pdf.forEach(function(pf){
+            var a=document.createElement('a'); a.className='pdf-karta'; a.href=pf.soubor; a.target='_blank'; a.rel='noopener';
+            var z=document.createElement('span'); z.className='pdf-znak'; z.textContent='PDF';
+            var n=document.createElement('div'); n.className='pdf-nazev'; n.textContent=pf.nazev||pf.soubor;
+            var k=document.createElement('div'); k.className='pdf-akce'; k.textContent='otevřít \u2197';
+            a.appendChild(z); a.appendChild(n); a.appendChild(k); pas.appendChild(a); });
+          el.appendChild(pas); }
+        cil.appendChild(el);
+      });
+    })
+    .catch(function(){ prazdne('První články připravuji.'); });
+})();
+</script>
 </body>
 </html>
