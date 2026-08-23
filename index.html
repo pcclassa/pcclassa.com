@@ -178,7 +178,7 @@ section h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:14px;letter-spacing:
 .pdf-karta{scroll-snap-align:start;flex:0 0 200px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 16px;text-decoration:none;color:var(--ink);transition:transform .15s ease,box-shadow .15s ease}
 .pdf-karta:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(27,42,34,.12)}
 .pdf-karta .pdf-znak{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.14em;color:#fff;background:var(--copper);display:inline-block;padding:3px 8px;border-radius:4px;margin-bottom:10px}
-.pdf-karta .pdf-nazev{font-size:.92rem;font-weight:500;line-height:1.4}
+.pdf-karta .pdf-nazev{font-size:.92rem;font-weight:500;line-height:1.4;overflow-wrap:anywhere}
 .pdf-karta .pdf-akce{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--pine);margin-top:10px}
 .clanky-prazdne{font-weight:300;color:#5A655E}
 
@@ -198,6 +198,62 @@ footer{background:var(--ink);color:#C9CFC7;padding:44px 0;font-size:.88rem}
 .foot-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
 footer .no-track{font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--moss)}
 footer a{color:#C9CFC7}
+
+/* ---------- MOBILNÍ JEMNOSTI ---------- */
+html,body{max-width:100%;overflow-x:clip}
+
+@media(max-width:640px){
+  /* navigace: značka nahoře, odkazy v jednom posuvném řádku */
+  .nav-in{flex-direction:column;align-items:stretch;height:auto;padding:12px 0 0;gap:8px}
+  .brand{font-size:1.2rem}
+  .nav-links{
+    width:100%;flex-wrap:nowrap;gap:22px;font-size:.9rem;
+    overflow-x:auto;-webkit-overflow-scrolling:touch;
+    padding:2px 2px 12px;scrollbar-width:none;
+  }
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links li{flex:0 0 auto}
+  .nav-links a{white-space:nowrap;padding:4px 0;display:inline-block}
+  nav{
+    -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 92%,transparent 100%);
+    mask-image:linear-gradient(90deg,#000 0%,#000 92%,transparent 100%);
+  }
+
+  /* hero: klidnější rytmus, tlačítka na plnou šířku */
+  .hero{padding:44px 0 52px;gap:32px}
+  .hero p.lead{font-size:1.05rem}
+  .eyebrow{font-size:.72rem;letter-spacing:.12em;margin-bottom:14px}
+  .motto{margin-top:24px}
+  .cta-row{margin-top:28px}
+  .cta-row .btn{flex:1 1 100%;text-align:center;padding:14px 20px}
+
+  /* sekce: menší svislé odsazení */
+  section{padding:52px 0}
+  .sec-intro{margin-bottom:30px}
+
+  /* karty a články: úspornější vnitřní okraje */
+  .card{padding:22px 20px}
+  .clanek{padding:22px 18px;border-radius:10px}
+  .clanek h3{font-size:1.18rem}
+
+  /* ceník: z tabulky se stanou přehledné bloky */
+  .price-table{margin-top:0}
+  .price-table thead,.price-table tr:has(th){display:none}
+  .price-table tr{display:block;padding:14px 2px;border-bottom:1px solid rgba(219,204,167,.45)}
+  .price-table td{display:block;padding:2px 0;border-bottom:none;font-size:.95rem}
+  .price-table td:first-child{font-weight:500;color:var(--ink)}
+  .price-table td.num{font-size:1.06rem;margin-top:6px}
+  .price-table td:nth-child(2)::before{content:"rozsah: ";font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--moss)}
+
+  /* kontakt a patička */
+  .contact-list .k{min-width:76px;font-size:.74rem}
+  footer{padding:36px 0}
+}
+
+@media(max-width:400px){
+  .hero h1{font-size:2rem}
+  .nav-links{gap:18px}
+}
 </style>
 </head>
 <body>
