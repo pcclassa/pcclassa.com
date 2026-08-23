@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#EFE3C9">
+<title>Eseje · P.C.Classa — Petr Stoklasa</title>
+<meta name="description" content="Esejistická řada Petra Stoklasy. Každý text má na této adrese své trvalé místo.">
+<link rel="canonical" href="https://pcclassa.com/eseje/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Eseje · P.C.Classa">
+<meta property="og:description" content="Esejistická řada Petra Stoklasy. Každá esej tu má své trvalé místo.">
+<meta property="og:url" content="https://pcclassa.com/eseje/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: only light;
+  --stone:#EFE3C9;      /* pergamen — pozadí */
+  --mist:#F7EFDC;       /* světlá karta */
+  --ink:#1B2A22;        /* smrková čerň */
+  --pine:#2E5544;       /* hluboká zeleň */
+  --moss:#7C9070;       /* mech */
+  --copper:#B26B3D;     /* měď — akcent */
+  --copper-soft:#C98A5E;
+  --line:#DBCCA7;
+  --maxw:1080px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"IBM Plex Sans",system-ui,sans-serif;
+  background-color:var(--stone);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.34 0 0 0 0 0.20 0 0 0 0.055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color:var(--ink);
+  font-size:17px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;display:flex;flex-direction:column;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 50% 38%,transparent 58%,rgba(150,120,66,.14) 100%);
+}
+nav,header,main,footer{position:relative;z-index:1}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.12;font-weight:700}
+.mono{font-family:"IBM Plex Mono",monospace}
+a{color:var(--pine)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* ---------- NAV ---------- */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--stone) 88%,transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none;letter-spacing:.01em}
+.brand b{color:var(--copper)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:500;opacity:.85}
+.nav-links a:hover{color:var(--copper);opacity:1}
+.nav-links a[aria-current="page"]{color:var(--copper);opacity:1}
+@media(max-width:640px){.nav-links{gap:16px;font-size:.85rem}}
+
+/* ---------- HLAVIČKA ŘADY ---------- */
+header{
+  background:linear-gradient(180deg,rgba(253,249,238,.95) 0%,rgba(250,244,228,.75) 60%,rgba(239,227,201,0) 100%);
+  border-bottom:1px solid rgba(219,204,167,.5);
+}
+.rada-head{padding:72px 0 56px;max-width:44em}
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--copper);margin-bottom:18px;
+}
+.rada-head h1{font-size:clamp(2rem,4.2vw,3rem);letter-spacing:-.015em;margin-bottom:18px}
+.rada-head p.lead{font-size:1.12rem;color:#2E3A33;font-weight:300}
+
+/* ---------- SEZNAM ESEJÍ ---------- */
+main{flex:1;padding:56px 0 76px}
+.esej{background:var(--mist);border:1px solid var(--line);border-radius:12px;padding:30px 32px;margin-bottom:26px}
+.esej .datum{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper);margin-bottom:8px}
+.esej h2{font-size:1.3rem;margin-bottom:10px;letter-spacing:0}
+.esej h2 a{color:var(--ink);text-decoration:none}
+.esej h2 a:hover{color:var(--copper)}
+.esej p{font-weight:300;color:#3A463F;margin-bottom:12px}
+.esej .dal{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--pine);text-decoration:none}
+.esej .dal:hover{color:var(--copper)}
+.pripravuje{font-weight:300;color:#5A655E;font-style:italic}
+
+/* ---------- PATIČKA ---------- */
+footer{background:var(--ink);color:#C9CFC7;padding:44px 0;font-size:.88rem}
+.foot-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer .no-track{font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--moss)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="/">P.C.<b>Classa</b></a>
+    <ul class="nav-links">
+      <li><a href="/#profil">Profil</a></li>
+      <li><a href="/#sluzby">Služby a ceny</a></li>
+      <li><a href="/#pristup">Přístup</a></li>
+      <li><a href="/#clanky">Články</a></li>
+      <li><a href="/eseje/" aria-current="page">Eseje</a></li>
+      <li><a href="/#kontakt">Kontakt</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="rada-head">
+      <div class="eyebrow">Esejistická řada</div>
+      <h1>Eseje</h1>
+      <p class="lead">Texty psané pomaleji, než běží zprávy. Každá esej tu má
+      své trvalé místo.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- ŠABLONA POLOŽKY — po vydání eseje ZKOPÍROVAT obsah nad tento komentář
+         a vyplnit; komentář ponechat pro další díly. Nejnovější esej patří nahoru.
+    <article class="esej">
+      <div class="datum">D. M. RRRR</div>
+      <h2><a href="/eseje/slug-eseje/">Titulek eseje</a></h2>
+      <p>Perex — jedna dvě věty, kterými esej začíná nebo které ji shrnují.</p>
+      <a class="dal" href="/eseje/slug-eseje/">číst esej ↗</a>
+    </article>
+    -->
+
+    <p class="pripravuje">První esej připravuji.</p>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>© P.C.Classa 2026 · Ing. Petr Stoklasa</div>
+    <div class="no-track">Tento web nepoužívá cookies ani žádné sledovací nástroje. U bezpečáka doma se nešmíruje.</div>
+  </div>
+</footer>
+
+</body>
+</html>
